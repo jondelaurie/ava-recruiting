@@ -787,7 +787,7 @@
             <h3 class="sec-header" style="color: #ffffff; margin-bottom: 12px; font-family: 'Orbitron', sans-serif;">Featured Highlights</h3>
             
             <div class="video-player-container">
-              <iframe id="video-frame" width="560" height="315" src="https://www.youtube.com/embed/Uc5wY-rBegU?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe id="video-frame" width="560" height="315" src="https://www.youtube.com/embed/QGR1oMRO4AA?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             
             <!-- Video Carousel -->
@@ -796,7 +796,10 @@
               <button onclick="document.getElementById('video-carousel').scrollBy({left: -200, behavior: 'smooth'})" style="position: absolute; left: 0; z-index: 10; background: rgba(0,0,0,0.8); color: white; border: none; padding: 10px; cursor: pointer; height: 100%; font-size: 18px; border-radius: 6px 0 0 6px;">&#10094;</button>
               
               <div id="video-carousel" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; -ms-overflow-style: none; width: 100%; scroll-behavior: smooth;">
-                <!-- Thumbnail 1 (Main) -->
+                <!-- Thumbnail 1 (Latest Featured Highlight) -->
+                <img src="https://img.youtube.com/vi/QGR1oMRO4AA/mqdefault.jpg" alt="Highlight Latest" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: QGR1oMRO4AA'); document.getElementById('video-frame').src='https://www.youtube.com/embed/QGR1oMRO4AA?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                
+                <!-- Thumbnail 2 -->
                 <img src="https://img.youtube.com/vi/Uc5wY-rBegU/mqdefault.jpg" alt="Highlight 1" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: Uc5wY-rBegU'); document.getElementById('video-frame').src='https://www.youtube.com/embed/Uc5wY-rBegU?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
                 
                 <!-- Thumbnail 2 (New Requested Video) -->
