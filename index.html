@@ -82,7 +82,55 @@
 
     .header-buttons {
       display: flex;
+      align-items: center;
       gap: 16px;
+    }
+
+    .btn-share-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #1c1d39;
+      color: #ffffff;
+      border: 3px solid #72bcec;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 10px rgba(28, 29, 57, 0.2);
+    }
+
+    .btn-share-icon:hover {
+      transform: translateY(-1.5px) scale(1.05);
+      background: #2a2b53;
+      box-shadow: 0 6px 15px rgba(28, 29, 57, 0.35);
+    }
+
+    .share-toast {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1d39;
+      color: #ffffff;
+      border: 2px solid #fc6c2f;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .share-toast.show {
+      opacity: 1;
     }
 
     .btn-header {
@@ -826,6 +874,16 @@
         </div>
       </div>
       <div class="header-buttons">
+        <button type="button" class="btn-share-icon" onclick="sharePortal()" title="Share Ava's Recruiting Portal" aria-label="Share Recruiting Portal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span id="share-toast" class="share-toast">Link Copied!</span>
+        </button>
         <a href="https://recruit-match.ncsasports.org/clientrms/athlete_profiles/14451613" target="_blank" class="btn-header primary" onclick="trackButtonEvent('View NCSA Profile')">View NCSA Profile</a>
         <button onclick="trackButtonEvent('Contact Ava Modal'); document.getElementById('contactModal').style.display='flex'" class="btn-header secondary" style="cursor: pointer; font-family: 'Orbitron', sans-serif;">Contact Ava</button>
       </div>
@@ -1103,6 +1161,39 @@
   </div>
 
   <script>
+    // Share Portal Logic (Native Web Share + Clipboard Fallback)
+    async function sharePortal() {
+      trackButtonEvent('Share Portal');
+      const shareData = {
+        title: 'Ava DeLaurie #17 | Class of 2028 Recruiting Portal',
+        text: "Check out Ava DeLaurie's soccer recruiting profile, schedule, and highlights:",
+        url: 'https://ad7-avadelaurie-2028-soccer.com/'
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(shareData.url);
+      } catch (err) {
+        const tmp = document.createElement('input');
+        tmp.value = shareData.url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      const toast = document.getElementById('share-toast');
+      if (toast) {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+    }
+
     // Toggle Schedule Dropdown Logic
     function toggleSchedule() {
       const content = document.getElementById('schedule-content');
