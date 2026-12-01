@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  if (document.getElementById('kick-ava-btn')) return;
+  if (document.getElementById('kick-ava-modal')) return;
 
   const SLACK_ENDPOINT = 'https://upskillucrmdashboard-git-master-up-skill-u.vercel.app/api/feedback';
   const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/avadelaurie.ad7@ad7-avadelaurie-2028-soccer.com';
@@ -40,60 +40,6 @@
   const style = document.createElement('style');
   style.id = 'kick-ava-styles';
   style.textContent = `
-    #kick-ava-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1b1c31 0%, #272947 100%);
-      border: 3px solid #fc6c2f;
-      box-shadow: 0 10px 28px rgba(252, 108, 47, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
-      z-index: 2147483646 !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-      padding: 0;
-      user-select: none;
-    }
-    #kick-ava-btn:hover {
-      transform: scale(1.09) rotate(-10deg);
-      box-shadow: 0 14px 34px rgba(252, 108, 47, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-    #kick-ava-btn:active {
-      transform: scale(0.95);
-    }
-    #kick-ava-btn svg {
-      pointer-events: none;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
-    }
-    #kick-ava-tooltip {
-      position: absolute;
-      right: 90px;
-      top: 50%;
-      transform: translateY(-50%) translateX(6px);
-      background: #1b1c31;
-      color: #ffffff;
-      border: 2px solid #fc6c2f;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 20px;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-    }
-    #kick-ava-btn:hover #kick-ava-tooltip {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    }
-
     #kick-ava-backdrop {
       position: fixed;
       inset: 0;
@@ -108,9 +54,9 @@
 
     #kick-ava-modal {
       position: fixed;
-      bottom: 114px;
-      right: 24px;
-      width: 370px;
+      top: 120px;
+      right: 32px;
+      width: 375px;
       max-width: calc(100vw - 32px);
       background: #1b1c31;
       border-radius: 18px;
@@ -125,7 +71,7 @@
       animation: kickPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes kickPop {
-      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      0% { opacity: 0; transform: translateY(-10px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     #kick-ava-modal.is-open {
@@ -302,19 +248,12 @@
     }
 
     @media (max-width: 640px) {
-      #kick-ava-btn {
-        width: 64px;
-        height: 64px;
-        bottom: 18px;
-        right: 16px;
-      }
-      #kick-ava-btn svg {
-        width: 44px;
-        height: 44px;
-      }
       #kick-ava-modal {
-        bottom: 92px;
-        right: 16px;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        animation: none;
       }
     }
   `;
@@ -322,12 +261,6 @@
 
   const backdrop = document.createElement('div');
   backdrop.id = 'kick-ava-backdrop';
-
-  const btn = document.createElement('button');
-  btn.id = 'kick-ava-btn';
-  btn.type = 'button';
-  btn.setAttribute('aria-label', 'Kick it with Ava');
-  btn.innerHTML = `${soccerBallSvg}<span id="kick-ava-tooltip">Kick it with Ava</span>`;
 
   const modal = document.createElement('div');
   modal.id = 'kick-ava-modal';
@@ -371,7 +304,6 @@
   `;
 
   document.body.appendChild(backdrop);
-  document.body.appendChild(btn);
   document.body.appendChild(modal);
 
   let activeTopic = 'Recruiting Inquiry';
@@ -396,14 +328,13 @@
     }
   }
 
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
+  window.openKickWidget = function () {
     const opening = !modal.classList.contains('is-open');
     toggleModal(opening);
     if (opening && typeof window.trackButtonEvent === 'function') {
       window.trackButtonEvent('Kick It With Ava Open');
     }
-  });
+  };
 
   backdrop.addEventListener('click', () => toggleModal(false));
   closeBtn.addEventListener('click', () => toggleModal(false));
