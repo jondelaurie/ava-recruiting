@@ -885,7 +885,6 @@
           <span id="share-toast" class="share-toast">Link Copied!</span>
         </button>
         <a href="https://recruit-match.ncsasports.org/clientrms/athlete_profiles/14451613" target="_blank" class="btn-header primary" onclick="trackButtonEvent('View NCSA Profile')">View NCSA Profile</a>
-        <button onclick="trackButtonEvent('Contact Ava Modal'); document.getElementById('contactModal').style.display='flex'" class="btn-header secondary" style="cursor: pointer; font-family: 'Orbitron', sans-serif;">Contact Ava</button>
       </div>
     </header>
 
@@ -1356,16 +1355,6 @@
 
     initializeTracking();
   </script>
-  <!-- Contact Modal -->
-  <div id="contactModal" class="modal-overlay" onclick="if(event.target === this) this.style.display='none'">
-    <div class="modal-box">
-      <span class="close-btn" onclick="document.getElementById('contactModal').style.display='none'">&times;</span>
-      <h3>Contact Information</h3>
-      <p><strong>Dad:</strong> Jon DeLaurie</p>
-      <p><strong>Email:</strong> <a href="mailto:avadelaurie.ad7@ad7-avadelaurie-2028-soccer.com">avadelaurie.ad7@ad7-avadelaurie-2028-soccer.com</a></p>
-      <p><strong>Text:</strong> <a href="sms:818-231-7920">818-231-7920</a></p>
-    </div>
-  </div>
 
   <!-- Events Modal -->
   <div id="eventsModal" class="modal-overlay" onclick="if(event.target === this) this.style.display='none'">
@@ -1375,5 +1364,7 @@
     </div>
   </div>
 
+  <!-- Floating Soccer Ball Contact Widget ("Kick it with Ava") -->
+  <script src="kick_widget.js" defer></script>
 </body>
 </html>
