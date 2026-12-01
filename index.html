@@ -788,81 +788,6 @@
       margin: 4px auto 8px;
     }
 
-    .ig-slider-rail {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #1b1c31;
-      border: 2px solid #fc6c2f;
-      border-radius: 28px;
-      padding: 12px 8px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-    }
-
-    .ig-scroll-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid #fc6c2f;
-      background: #141628;
-      color: #ffffff;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .ig-scroll-btn:hover {
-      background: #fc6c2f;
-      transform: scale(1.08);
-    }
-
-    .ig-vertical-slider-wrap {
-      width: 28px;
-      height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ig-vertical-slider {
-      width: 260px;
-      height: 6px;
-      transform: rotate(90deg);
-      appearance: none;
-      -webkit-appearance: none;
-      background: #2f3352;
-      border-radius: 6px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .ig-vertical-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #fc6c2f;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(252, 108, 47, 0.5);
-      cursor: grab;
-    }
-
-    .ig-vertical-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #fc6c2f;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(252, 108, 47, 0.5);
-      cursor: grab;
-    }
-
     .ig-handle-pill {
       display: inline-flex;
       align-items: center;
@@ -1159,46 +1084,7 @@
                 <div style="background: #141628;"><div class="ig-home-indicator"></div></div>
               </div>
             </div>
-
-            <!-- Right-Side Vertical Scroll Slider -->
-            <div class="ig-slider-rail" aria-label="Scroll Instagram feed">
-              <button type="button" class="ig-scroll-btn" onclick="stepIgFeed(-1)" title="Previous post">&#9650;</button>
-              <div class="ig-vertical-slider-wrap">
-                <input id="ig-scroll-slider" class="ig-vertical-slider" type="range" min="0" max="100" value="0" aria-label="Scroll posts">
-              </div>
-              <button type="button" class="ig-scroll-btn" onclick="stepIgFeed(1)" title="Next post">&#9660;</button>
-            </div>
           </div>
-
-          <script>
-            (function() {
-              const feed = document.getElementById('ig-phone-feed');
-              const slider = document.getElementById('ig-scroll-slider');
-              if (!feed || !slider) return;
-              let isDraggingSlider = false;
-
-              slider.addEventListener('input', () => {
-                isDraggingSlider = true;
-                const maxScroll = Math.max(0, feed.scrollHeight - feed.clientHeight);
-                feed.style.scrollBehavior = 'auto';
-                feed.scrollTop = (parseFloat(slider.value) / 100) * maxScroll;
-                feed.style.scrollBehavior = 'smooth';
-                setTimeout(() => { isDraggingSlider = false; }, 50);
-              });
-
-              feed.addEventListener('scroll', () => {
-                if (isDraggingSlider) return;
-                const maxScroll = feed.scrollHeight - feed.clientHeight;
-                if (maxScroll > 0) {
-                  slider.value = String((feed.scrollTop / maxScroll) * 100);
-                }
-              });
-
-              window.stepIgFeed = function(dir) {
-                feed.scrollBy({ top: dir * (feed.clientHeight - 20), behavior: 'smooth' });
-              };
-            })();
-          </script>
         </section>
 
       </main>
