@@ -242,10 +242,11 @@
 
     /* Schedule Table Section */
     .schedule-wrapper {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      background: #1b1c31;
+      border: 2px solid #fc6c2f;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2), 0 0 12px rgba(252, 108, 47, 0.2);
     }
 
     .sec-header {
@@ -277,20 +278,20 @@
     }
 
     .schedule-table th, .schedule-table td {
-      border: 1px solid #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 12px;
       text-align: center;
       font-size: 16px;
     }
 
     .schedule-table th {
-      background: #f8fafc;
-      color: #1e293b;
+      background: #141628;
+      color: #fc6c2f;
       font-weight: 700;
     }
 
     .schedule-table td {
-      color: #334155;
+      color: #ffffff;
       font-weight: 700;
     }
 
@@ -877,10 +878,10 @@
       <main class="content-area" style="padding: 40px 50px;">
         
         <!-- Schedule Table -->
-        <section class="schedule-wrapper animate-section delay-1" style="margin-bottom: 30px;">
+        <section class="schedule-wrapper animate-section delay-1" style="margin-bottom: 0;">
           <div onclick="toggleSchedule()" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none;" title="Click to toggle schedule">
-            <h3 class="sec-header" style="font-family: 'Orbitron', sans-serif; margin-bottom: 0;">Ava D's upcoming schedule</h3>
-            <span id="schedule-toggle-icon" style="font-size: 18px; color: #191c3d; transition: transform 0.3s ease; font-weight: bold;">▼</span>
+            <h3 class="sec-header" style="font-family: 'Orbitron', sans-serif; color: #ffffff; margin-bottom: 0;">Ava D's upcoming schedule</h3>
+            <span id="schedule-toggle-icon" style="font-size: 18px; color: #fc6c2f; transition: transform 0.3s ease; font-weight: bold;">▼</span>
           </div>
           <div id="schedule-content" class="table-container" style="display: none; margin-top: 16px;">
             <table class="schedule-table">
@@ -893,13 +894,13 @@
               </thead>
               <tbody>
                 <tr>
-                  <td style="text-align: left; font-weight: bold; color: #1e293b;">
+                  <td style="text-align: left; font-weight: bold; color: #ffffff;">
                     Surf College
-                    <span style="font-size: 0.85em; font-weight: normal; color: #64748b; display: block;">Fullerton Rangers GA U19</span>
+                    <span style="font-size: 0.85em; font-weight: normal; color: #94a3b8; display: block;">Fullerton Rangers GA U19</span>
                   </td>
                   <td style="text-align: left;">
                     November 27–29
-                    <span style="font-size: 0.85em; display: block; margin-top: 4px; color: #4aa7e5;">
+                    <span style="font-size: 0.85em; display: block; margin-top: 4px; color: #72bcec;">
                       <strong>Nov 27:</strong> 11:20 AM @ Field 3<br>
                       <strong>Nov 28:</strong> 9:40 AM @ Field 3<br>
                       <strong>Nov 29:</strong> 11:35 AM @ Field 12
@@ -907,17 +908,17 @@
                   </td>
                   <td style="text-align: left;">
                     SoCal Sports Complex<br>
-                    <span style="color: #64748b; font-size: 0.9em;">Oceanside, CA</span>
+                    <span style="color: #94a3b8; font-size: 0.9em;">Oceanside, CA</span>
                   </td>
                 </tr>
                 <tr>
-                  <td style="text-align: left; font-weight: bold; color: #1e293b;">
+                  <td style="text-align: left; font-weight: bold; color: #ffffff;">
                     GA Winter Showcase
-                    <span style="font-size: 0.85em; font-weight: normal; color: #64748b; display: block;">Fullerton Rangers GA U19</span>
+                    <span style="font-size: 0.85em; font-weight: normal; color: #94a3b8; display: block;">Fullerton Rangers GA U19</span>
                   </td>
                   <td style="text-align: left;">
                     December 5–8
-                    <span style="font-size: 0.85em; display: block; margin-top: 4px; color: #4aa7e5;">
+                    <span style="font-size: 0.85em; display: block; margin-top: 4px; color: #72bcec;">
                       <strong>Dec 5:</strong> 2:00 PM @ Field 7<br>
                       <strong>Dec 7:</strong> 9:20 AM @ Field 6<br>
                       <strong>Dec 8:</strong> 1:00 PM @ Field 4
@@ -925,20 +926,20 @@
                   </td>
                   <td style="text-align: left;">
                     Surf Sports Park<br>
-                    <span style="color: #64748b; font-size: 0.9em;">Del Mar, CA</span>
+                    <span style="color: #94a3b8; font-size: 0.9em;">Del Mar, CA</span>
                   </td>
                 </tr>
                 <tr>
-                  <td style="text-align: left; font-weight: bold; color: #1e293b;">
+                  <td style="text-align: left; font-weight: bold; color: #ffffff;">
                     Las Vegas Players Showcase
-                    <span style="font-size: 0.85em; font-weight: normal; color: #64748b; display: block;">Fullerton Rangers GA U19</span>
+                    <span style="font-size: 0.85em; font-weight: normal; color: #94a3b8; display: block;">Fullerton Rangers GA U19</span>
                   </td>
                   <td style="text-align: left;">
                     March 12–14, 2027
                   </td>
                   <td style="text-align: left;">
                     Kellogg-Zaher Soccer Complex<br>
-                    <span style="color: #64748b; font-size: 0.9em;">Las Vegas, NV</span>
+                    <span style="color: #94a3b8; font-size: 0.9em;">Las Vegas, NV</span>
                   </td>
                 </tr>
               </tbody>
