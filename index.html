@@ -862,6 +862,29 @@
       box-shadow: 0 2px 8px rgba(252, 108, 47, 0.5);
       cursor: grab;
     }
+
+    .ig-handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      background: #1b1c31;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 2px solid #fc6c2f;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ig-handle-pill:hover {
+      background: #fc6c2f;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(252, 108, 47, 0.45);
+    }
   </style>
 </head>
 <body>
@@ -1082,10 +1105,10 @@
         <!-- Instagram Feed -->
         <section class="animate-section delay-3" style="margin-top: 30px;">
           <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-            <a href="https://www.instagram.com/avadelaurie7/" target="_blank" onclick="trackButtonEvent('Visit Instagram Profile')" style="display: inline-flex; align-items: center; text-decoration: none;">
+            <a href="https://www.instagram.com/avadelaurie7/" target="_blank" rel="noopener noreferrer" title="Open @avadelaurie7 on Instagram" onclick="trackButtonEvent('Visit Instagram Profile')" style="display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
               <img src="instagram_icon.png" alt="Instagram" style="width: 38px; height: 38px; object-fit: contain; display: block;">
             </a>
-            <a href="https://www.instagram.com/avadelaurie7/" target="_blank" onclick="trackButtonEvent('Visit Instagram Profile')" style="color: #ffffff; font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; background: #1b1c31; padding: 6px 14px; border-radius: 20px; border: 2px solid #fc6c2f;">@avadelaurie7</a>
+            <a href="https://www.instagram.com/avadelaurie7/" target="_blank" rel="noopener noreferrer" title="Open @avadelaurie7 on Instagram" onclick="trackButtonEvent('Visit Instagram Profile')" class="ig-handle-pill">@avadelaurie7</a>
           </div>
 
           <div class="ig-stage">
