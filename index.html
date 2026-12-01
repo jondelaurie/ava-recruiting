@@ -676,38 +676,51 @@
 
       .ig-iphone-bezel {
         width: 100% !important;
-        max-width: 340px !important;
+        max-width: 100% !important;
+        border-radius: 22px !important;
+        padding: 10px !important;
       }
 
       .ig-phone-feed {
-        height: 390px !important;
+        height: 420px !important;
       }
     }
 
-    /* iPhone Instagram Frame */
+    /* Tablet Instagram Frame */
     .ig-stage {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
       width: 100%;
     }
 
     .ig-iphone-bezel {
-      width: 374px;
+      width: 600px;
       max-width: 100%;
       background: #0d0f1a;
       border: 4px solid #2b2f47;
-      border-radius: 44px;
-      padding: 12px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+      border-radius: 30px;
+      padding: 20px 16px 16px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
       position: relative;
       flex-shrink: 0;
     }
 
+    .ig-tablet-camera {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1f243b;
+      border: 1.5px solid #394063;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
     .ig-iphone-screen {
       background: #1b1c31;
-      border-radius: 34px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -718,48 +731,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 22px 6px;
+      padding: 8px 20px 6px;
       background: #141628;
       color: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      position: relative;
-    }
-
-    .ig-dynamic-island {
-      width: 92px;
-      height: 22px;
-      background: #07080f;
-      border-radius: 20px;
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 8px;
     }
 
     .ig-app-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
+      padding: 12px 20px;
       background: #141628;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .ig-phone-feed {
-      height: 445px;
+      height: 676px;
       overflow-y: auto;
       overflow-x: hidden;
       background: #1b1c31;
-      padding: 12px;
+      padding: 12px 16px;
       scroll-behavior: smooth;
       scrollbar-width: thin;
       scrollbar-color: #fc6c2f #121426;
     }
 
     .ig-phone-feed::-webkit-scrollbar {
-      width: 7px;
+      width: 8px;
     }
 
     .ig-phone-feed::-webkit-scrollbar-track {
@@ -775,13 +776,13 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 10px 18px 8px;
+      padding: 12px 24px 8px;
       background: #141628;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .ig-home-indicator {
-      width: 110px;
+      width: 180px;
       height: 4px;
       background: rgba(255, 255, 255, 0.5);
       border-radius: 4px;
@@ -1037,26 +1038,26 @@
           </div>
 
           <div class="ig-stage">
-            <!-- iPhone Mockup Frame -->
+            <!-- Tablet Mockup Frame -->
             <div class="ig-iphone-bezel">
+              <div class="ig-tablet-camera"></div>
               <div class="ig-iphone-screen">
-                <!-- iOS Status Bar -->
+                <!-- iPadOS Status Bar -->
                 <div class="ig-status-bar">
                   <span>9:41</span>
-                  <div class="ig-dynamic-island"></div>
-                  <div style="display: flex; align-items: center; gap: 5px;">
+                  <div style="display: flex; align-items: center; gap: 6px;">
                     <svg width="14" height="10" viewBox="0 0 14 10" fill="#ffffff"><rect x="0" y="6" width="2.5" height="4" rx="0.6"/><rect x="3.5" y="4" width="2.5" height="6" rx="0.6"/><rect x="7" y="2" width="2.5" height="8" rx="0.6"/><rect x="10.5" y="0" width="2.5" height="10" rx="0.6"/></svg>
-                    <svg width="20" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.75" y="0.75" width="17.5" height="9.5" rx="2.5" stroke="#ffffff" stroke-width="1.2"/><rect x="2.5" y="2.5" width="14" height="6" rx="1.2" fill="#ffffff"/><rect x="19.5" y="3.5" width="2" height="4" rx="1" fill="#ffffff"/></svg>
+                    <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.75" y="0.75" width="17.5" height="9.5" rx="2.5" stroke="#ffffff" stroke-width="1.2"/><rect x="2.5" y="2.5" width="14" height="6" rx="1.2" fill="#ffffff"/><rect x="19.5" y="3.5" width="2" height="4" rx="1" fill="#ffffff"/></svg>
                   </div>
                 </div>
 
-                <!-- Instagram Mobile Header -->
+                <!-- Instagram Tablet Header -->
                 <div class="ig-app-bar">
-                  <a href="https://www.instagram.com/avadelaurie7/" target="_blank" onclick="trackButtonEvent('Visit Instagram Profile')" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #ffffff;">
-                    <img src="favicon.png" alt="Ava" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
-                    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.2px;">avadelaurie7</span>
+                  <a href="https://www.instagram.com/avadelaurie7/" target="_blank" rel="noopener noreferrer" onclick="trackButtonEvent('Visit Instagram Profile')" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #ffffff;">
+                    <img src="favicon.png" alt="Ava" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover;">
+                    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.2px;">avadelaurie7</span>
                   </a>
-                  <a href="https://www.instagram.com/avadelaurie7/" target="_blank" onclick="trackButtonEvent('Follow Instagram Profile')" style="background: #fc6c2f; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 8px; text-decoration: none;">Follow</a>
+                  <a href="https://www.instagram.com/avadelaurie7/" target="_blank" rel="noopener noreferrer" onclick="trackButtonEvent('Follow Instagram Profile')" style="background: #fc6c2f; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 8px; text-decoration: none;">Follow</a>
                 </div>
 
                 <!-- Single-Post Scrollable Feed -->
