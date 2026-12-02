@@ -143,11 +143,38 @@
       align-items: center;
       gap: 4px;
       flex: 0 0 auto;
+      position: relative;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .btn-kick-contact:hover {
       transform: translateY(-2px) scale(1.06);
+    }
+
+    .btn-kick-tooltip {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: #1b1c31;
+      color: #ffffff;
+      border: 2px solid #fc6c2f;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.95);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      z-index: 1001;
+    }
+
+    .btn-kick-contact:hover .btn-kick-tooltip {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .btn-kick-circle {
@@ -929,7 +956,7 @@
           <span id="share-toast" class="share-toast">Link Copied!</span>
         </button>
         <a href="https://recruit-match.ncsasports.org/clientrms/athlete_profiles/14451613" target="_blank" class="btn-header primary" onclick="trackButtonEvent('View NCSA Profile')">View NCSA Profile</a>
-        <button type="button" id="kick-ava-header-btn" onclick="if(window.openKickWidget) window.openKickWidget();" class="btn-kick-contact" title="Kick it with Ava" aria-label="Contact Ava">
+        <button type="button" id="kick-ava-header-btn" onclick="if(window.openKickWidget) window.openKickWidget();" class="btn-kick-contact" aria-label="Kick it with Ava">
           <span class="btn-kick-circle">
             <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
               <defs>
@@ -956,6 +983,7 @@
             </svg>
           </span>
           <span class="btn-kick-label">Contact</span>
+          <span class="btn-kick-tooltip">Kick it with Ava</span>
         </button>
       </div>
     </header>
