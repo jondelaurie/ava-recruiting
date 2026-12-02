@@ -955,7 +955,35 @@
           </svg>
           <span id="share-toast" class="share-toast">Link Copied!</span>
         </button>
-        <a href="https://recruit-match.ncsasports.org/clientrms/athlete_profiles/14451613" target="_blank" class="btn-header primary" onclick="trackButtonEvent('View NCSA Profile')">View NCSA Profile</a>
+        <a href="https://recruit-match.ncsasports.org/clientrms/athlete_profiles/14451613" target="_blank" rel="noopener noreferrer" class="btn-kick-contact" style="text-decoration: none;" onclick="trackButtonEvent('View NCSA Profile')" aria-label="NCSA Profile">
+          <span class="btn-kick-circle" style="background: linear-gradient(135deg, #4959b8 0%, #7e8df0 100%); border-color: #1b1c31;">
+            <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+              <defs>
+                <radialGradient id="ncsaBallShade" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="72%" stop-color="#e0f2fe"/>
+                  <stop offset="100%" stop-color="#bae6fd"/>
+                </radialGradient>
+              </defs>
+              <circle cx="32" cy="32" r="30" fill="url(#ncsaBallShade)" stroke="#1b1c31" stroke-width="2.5"/>
+              <polygon points="32,20 42,27 38,39 26,39 22,27" fill="#fc6c2f"/>
+              <polygon points="32,2 40,8 37,14 27,14 24,8" fill="#fc6c2f"/>
+              <polygon points="58,18 61,29 53,33 48,25 52,16" fill="#fc6c2f"/>
+              <polygon points="6,18 12,16 16,25 11,33 3,29" fill="#fc6c2f"/>
+              <polygon points="48,47 55,49 50,58 41,58 40,51" fill="#fc6c2f"/>
+              <polygon points="16,47 24,51 23,58 14,58 9,49" fill="#fc6c2f"/>
+              <g stroke="#1b1c31" stroke-width="2" stroke-linecap="round">
+                <line x1="32" y1="20" x2="32" y2="14"/>
+                <line x1="42" y1="27" x2="48" y2="25"/>
+                <line x1="22" y1="27" x2="16" y2="25"/>
+                <line x1="38" y1="39" x2="42" y2="49"/>
+                <line x1="26" y1="39" x2="22" y2="49"/>
+              </g>
+            </svg>
+          </span>
+          <span class="btn-kick-label">NCSA Profile</span>
+          <span class="btn-kick-tooltip">View NCSA Profile</span>
+        </a>
         <button type="button" id="kick-ava-header-btn" onclick="if(window.openKickWidget) window.openKickWidget();" class="btn-kick-contact" aria-label="Kick it with Ava">
           <span class="btn-kick-circle">
             <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
