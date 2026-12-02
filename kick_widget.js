@@ -281,12 +281,12 @@
     <form id="kick-ava-form" class="kick-body">
       <div class="kick-pills">
         <button type="button" class="kick-pill active" data-topic="Recruiting Inquiry">Recruiting</button>
-        <button type="button" class="kick-pill" data-topic="ID Camp / Visit">ID Camp / Visit</button>
-        <button type="button" class="kick-pill" data-topic="Schedule / Film">Schedule / Film</button>
+        <button type="button" class="kick-pill" data-topic="Recruiting Form">Recruiting Form</button>
+        <button type="button" class="kick-pill" data-topic="Schedule / Interview">Schedule / Interview</button>
       </div>
       <input type="text" id="kick-name" class="kick-input" placeholder="Your Name &amp; Program / School" required>
       <input type="text" id="kick-contact" class="kick-input" placeholder="Email or Cell (so Ava/Jon can reply)" required>
-      <textarea id="kick-msg" class="kick-textarea" placeholder="Send a note about recruiting, upcoming showcases, or film..." required></textarea>
+      <textarea id="kick-msg" class="kick-textarea" placeholder="Send a note about recruiting, upcoming showcases, or scheduling an interview..." required></textarea>
       <button type="submit" id="kick-submit-btn" class="kick-submit">Send Message &rarr;</button>
       <div class="kick-direct">
         Or reach out directly:<br>
