@@ -287,6 +287,69 @@
         box-shadow: 0 6px 16px rgba(252, 108, 47, 0.35);
       }
       .ma-submit:disabled { opacity: 0.6; cursor: wait; }
+      .ma-expect {
+        font-size: 12px;
+        color: #94a3b8;
+        background: rgba(255, 255, 255, 0.04);
+        border-left: 3px solid #72bcec;
+        padding: 8px 10px;
+        border-radius: 6px;
+        margin: 0 0 12px 0;
+        line-height: 1.4;
+      }
+      .ma-cal-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .ma-cal-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px 14px;
+        border-radius: 11px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition: transform 0.15s ease;
+      }
+      .ma-cal-btn:hover { transform: translateY(-1px); }
+      .ma-cal-gcal {
+        background: #272947;
+        color: #72bcec;
+        border-color: #72bcec;
+      }
+      .ma-cal-ics {
+        background: #fc6c2f;
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(252, 108, 47, 0.35);
+      }
+      .ma-cal-mini-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .ma-cal-mini {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 6px;
+        border-radius: 9px;
+        background: #272947;
+        color: #72bcec;
+        border: 1px solid rgba(114, 188, 236, 0.55);
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+      }
+      .ma-cal-mini:hover { background: #333763; }
       .ma-status {
         margin-top: 10px;
         font-size: 12.5px;
@@ -321,6 +384,7 @@
             <label><input type="checkbox" id="ma-chk-changes" checked> Last-minute field or time changes</label>
             <label><input type="checkbox" id="ma-chk-film" checked> Notify me when full match film / highlights post</label>
           </div>
+          <p class="ma-expect">Only for Ava's games — field/time changes, kickoff reminders, or new game film. Zero spam; reply STOP anytime.</p>
           <button type="submit" id="ma-submit-btn" class="ma-submit">Subscribe to Live Alerts →</button>
           <div id="ma-status" class="ma-status"></div>
         </form>
@@ -420,19 +484,118 @@
     return ov;
   }
 
+  function buildGoogleCalUrl(ev) {
+    const start = new Date(ev.startIso);
+    const end = new Date(start.getTime() + (ev.durationMin || 90) * 60000);
+    const walkUrl = ev.lat && ev.lng
+      ? `https://www.google.com/maps/dir/?api=1&destination=${ev.lat},${ev.lng}&travelmode=walking`
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.address || ev.venue)}`;
+    const text = `${PLAYER_NAME} — ${ev.team || "Showcase"} vs ${ev.opponent} (${ev.field})`;
+    const location = `${ev.venue} - ${ev.field}, ${ev.address || ""}`.trim();
+    const details = [
+      `Player: ${PLAYER_NAME}`,
+      `Event: ${ev.event}`,
+      `Field: ${ev.venue} — ${ev.field}`,
+      `Walk to Field (GPS Pin): ${walkUrl}`,
+      `Highlights & Portal: ${PORTAL_URL}`
+    ].join("\n");
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text,
+      dates: `${toIcsUtc(start)}/${toIcsUtc(end)}`,
+      location,
+      details
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  function ensureCalendarModal() {
+    let ov = document.getElementById("ma-cal-overlay");
+    if (ov) return ov;
+    ov = document.createElement("div");
+    ov.id = "ma-cal-overlay";
+    ov.className = "ma-overlay";
+    ov.innerHTML = `
+      <div class="ma-modal" role="dialog" aria-modal="true" aria-labelledby="ma-cal-title">
+        <div class="ma-header">
+          <div>
+            <h3 id="ma-cal-title" class="ma-title">📅 Add to Calendar</h3>
+            <p id="ma-cal-sub" style="margin:3px 0 0;font-size:12px;color:#72bcec;"></p>
+          </div>
+          <button type="button" class="ma-close" id="ma-cal-close" aria-label="Close calendar picker">&times;</button>
+        </div>
+        <div class="ma-body">
+          <p class="ma-expect">Includes automatic <strong>30-min &amp; 15-min phone alerts</strong>, Ava #17 details, and direct <strong>walking GPS pins</strong> to each field.</p>
+          <div id="ma-cal-actions" class="ma-cal-stack"></div>
+          <div id="ma-cal-status" class="ma-status"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+    ov.addEventListener("click", (e) => { if (e.target === ov) ov.classList.remove("open"); });
+    document.getElementById("ma-cal-close").addEventListener("click", () => ov.classList.remove("open"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") ov.classList.remove("open"); });
+    return ov;
+  }
+
+  function openCalendarPicker(singleEv) {
+    injectStyles();
+    const ov = ensureCalendarModal();
+    const allBtns = [...document.querySelectorAll(".ma-remind-btn")];
+    const events = singleEv ? [singleEv] : allBtns.map(readEventFromEl);
+    if (!events.length) return;
+
+    const titleEl = document.getElementById("ma-cal-title");
+    const subEl = document.getElementById("ma-cal-sub");
+    const actionsEl = document.getElementById("ma-cal-actions");
+    const statusEl = document.getElementById("ma-cal-status");
+    statusEl.textContent = "";
+
+    if (singleEv) {
+      titleEl.textContent = `📅 ${singleEv.field} — Add to Calendar`;
+      subEl.textContent = `${singleEv.event} · vs ${singleEv.opponent}`;
+      const gcalUrl = buildGoogleCalUrl(singleEv);
+      actionsEl.innerHTML = `
+        <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="ma-cal-btn ma-cal-gcal" id="ma-gcal-single">📆 Google Calendar (1-Tap) ↗</a>
+        <button type="button" class="ma-cal-btn ma-cal-ics" id="ma-ics-trigger">🍎 Apple / Outlook Calendar</button>
+      `;
+    } else {
+      titleEl.textContent = `📅 Add All ${events.length} Games`;
+      subEl.textContent = `GA Winter Showcase · Surf Sports Park (Del Mar, CA)`;
+      const shortLabels = ["Sat Dec 5 (F2)", "Mon Dec 7 (F6)", "Tue Dec 8 (F4)"];
+      actionsEl.innerHTML = `
+        <button type="button" class="ma-cal-btn ma-cal-ics" id="ma-ics-trigger">🍎 Apple / Outlook (All ${events.length} Games in 1 Tap)</button>
+        <div style="font-size:11.5px;color:#94a3b8;text-align:center;margin-top:4px;">Or add individually to Google Calendar:</div>
+        <div class="ma-cal-mini-row">
+          ${events.map((ev, idx) => `<a href="${buildGoogleCalUrl(ev)}" target="_blank" rel="noopener noreferrer" class="ma-cal-mini">📆 ${shortLabels[idx] || ev.field}</a>`).join("")}
+        </div>
+      `;
+    }
+
+    document.getElementById("ma-ics-trigger").addEventListener("click", () => {
+      const fname = singleEv
+        ? `${PLAYER_SLUG}-${(singleEv.field || "game").toLowerCase().replace(/\s+/g, "-")}.ics`
+        : `${PLAYER_SLUG}-ga-winter-showcase-schedule.ics`;
+      downloadIcs(events, fname);
+      statusEl.style.color = "#34d399";
+      statusEl.textContent = "✓ Calendar file downloaded — tap it to open & save with 30m/15m alerts.";
+      if (typeof window.trackButtonEvent === "function") {
+        window.trackButtonEvent(singleEv ? `Calendar (.ics): ${singleEv.field}` : "Calendar (.ics): All 3 Games");
+      }
+    });
+
+    ov.classList.add("open");
+  }
+
+  window.openCalendarPicker = openCalendarPicker;
+
   window.openMatchAlertsModal = function () {
     injectStyles();
     ensureAlertModal().classList.add("open");
   };
 
   window.downloadAllShowcaseIcs = function () {
-    const btns = [...document.querySelectorAll(".ma-remind-btn")];
-    if (!btns.length) return;
-    const events = btns.map(readEventFromEl);
-    downloadIcs(events, `${PLAYER_SLUG}-ga-winter-showcase-schedule.ics`);
-    if (typeof window.trackButtonEvent === "function") {
-      window.trackButtonEvent("Download All Games Calendar (.ics)");
-    }
+    openCalendarPicker(null);
   };
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -441,15 +604,7 @@
       const btn = e.target.closest(".ma-remind-btn");
       if (!btn) return;
       e.preventDefault();
-      const ev = readEventFromEl(btn);
-      const slug = `${PLAYER_SLUG}-${(ev.field || "game").toLowerCase().replace(/\s+/g, "-")}.ics`;
-      downloadIcs([ev], slug);
-      const orig = btn.textContent;
-      btn.textContent = "✓ Added";
-      setTimeout(() => (btn.textContent = orig), 1600);
-      if (typeof window.trackButtonEvent === "function") {
-        window.trackButtonEvent(`Remind Me (.ics): ${ev.event} ${ev.field}`);
-      }
+      openCalendarPicker(readEventFromEl(btn));
     });
   });
 })();
