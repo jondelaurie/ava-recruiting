@@ -1210,10 +1210,10 @@
                   </td>
                   <td style="text-align: left;">
                     December 5–8
-                    <span style="font-size: 0.85em; display: block; margin-top: 4px; color: #72bcec; line-height: 1.65;">
-                      <span data-match-video="2026-12-05"><strong>Dec 5:</strong> 2:00 PM @ <a href="#" class="field-pin-link" data-venue="Surf Sports Park" data-event="GA Winter Showcase" data-field="Field 2" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-match="Sat Dec 5 · 2:00 PM vs Seattle Celtic GA 08/09">Field 2 📍</a></span><br>
-                      <span data-match-video="2026-12-07"><strong>Dec 7:</strong> 9:20 AM @ <a href="#" class="field-pin-link" data-venue="Surf Sports Park" data-event="GA Winter Showcase" data-field="Field 6" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-match="Mon Dec 7 · 9:20 AM vs Madison 56ers GA 08/09">Field 6 📍</a></span><br>
-                      <span data-match-video="2026-12-08"><strong>Dec 8:</strong> 1:00 PM @ <a href="#" class="field-pin-link" data-venue="Surf Sports Park" data-event="GA Winter Showcase" data-field="Field 4" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-match="Tue Dec 8 · 1:00 PM vs Tulsa Soccer Club GA 08/09">Field 4 📍</a></span>
+                    <span style="font-size: 0.85em; display: block; margin-top: 4px; color: #72bcec; line-height: 1.8;">
+                      <span data-match-video="2026-12-05"><strong>Dec 5:</strong> 2:00 PM @ <a href="#" class="field-pin-link" data-venue="Surf Sports Park" data-event="GA Winter Showcase" data-field="Field 2" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-match="Sat Dec 5 · 2:00 PM vs Seattle Celtic GA 08/09">Field 2 📍</a> <button type="button" class="ma-remind-btn" data-event="GA Winter Showcase" data-team="Rangers FC GA 08/09" data-opponent="Seattle Celtic GA 08/09" data-venue="Surf Sports Park" data-field="Field 2" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-start="2026-12-05T14:00:00-08:00" data-lat="32.98048" data-lng="-117.22915" title="Add to calendar with 30m & 15m alerts">🔔 Remind</button></span><br>
+                      <span data-match-video="2026-12-07"><strong>Dec 7:</strong> 9:20 AM @ <a href="#" class="field-pin-link" data-venue="Surf Sports Park" data-event="GA Winter Showcase" data-field="Field 6" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-match="Mon Dec 7 · 9:20 AM vs Madison 56ers GA 08/09">Field 6 📍</a> <button type="button" class="ma-remind-btn" data-event="GA Winter Showcase" data-team="Rangers FC GA 08/09" data-opponent="Madison 56ers GA 08/09" data-venue="Surf Sports Park" data-field="Field 6" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-start="2026-12-07T09:20:00-08:00" data-lat="32.97948" data-lng="-117.22725" title="Add to calendar with 30m & 15m alerts">🔔 Remind</button></span><br>
+                      <span data-match-video="2026-12-08"><strong>Dec 8:</strong> 1:00 PM @ <a href="#" class="field-pin-link" data-venue="Surf Sports Park" data-event="GA Winter Showcase" data-field="Field 4" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-match="Tue Dec 8 · 1:00 PM vs Tulsa Soccer Club GA 08/09">Field 4 📍</a> <button type="button" class="ma-remind-btn" data-event="GA Winter Showcase" data-team="Rangers FC GA 08/09" data-opponent="Tulsa Soccer Club GA 08/09" data-venue="Surf Sports Park" data-field="Field 4" data-address="14989 Via De La Valle, Del Mar, CA 92014" data-start="2026-12-08T13:00:00-08:00" data-lat="32.97915" data-lng="-117.22915" title="Add to calendar with 30m & 15m alerts">🔔 Remind</button></span>
                     </span>
                   </td>
                   <td style="text-align: left;">
@@ -1236,6 +1236,10 @@
                 </tr>
               </tbody>
             </table>
+            <div class="ma-toolbar">
+              <button type="button" class="ma-bar-btn ma-bar-secondary" onclick="if(window.downloadAllShowcaseIcs) downloadAllShowcaseIcs();">📅 Add All 3 Games (.ics)</button>
+              <button type="button" class="ma-bar-btn ma-bar-primary" onclick="if(window.openMatchAlertsModal) openMatchAlertsModal();">🔔 Get Live Alerts</button>
+            </div>
           </div>
         </section>
 
@@ -1614,10 +1618,12 @@
   </div>
 
   <!-- Dynamic Field Geo-Locator Modal -->
-  <script>window.PLAYER_SLUG = "ava-delaurie";</script>
+  <script>window.PLAYER_SLUG = "ava-delaurie"; window.PLAYER_NAME = "Ava DeLaurie #17";</script>
   <script src="field_locator.js" defer></script>
   <!-- Dynamic Full-Match / Veo Film Strip -->
   <script src="match_videos.js" defer></script>
+  <!-- 2-Layer Match Alerts (.ics Calendar + Live Coach Alerts Opt-In) -->
+  <script src="match_alerts.js" defer></script>
   <!-- Floating Soccer Ball Contact Widget ("Kick it with Ava") -->
   <script src="kick_widget.js" defer></script>
 </body>
