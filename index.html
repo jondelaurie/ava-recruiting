@@ -1321,14 +1321,14 @@
                   <td style="text-align: left;">
                     December 5–8
                     <span style="font-size: 0.85em; display: block; margin-top: 4px; color: #72bcec; line-height: 1.8;">
-                      <span data-match-video="2026-12-05"><strong>Dec 5:</strong> 2:00 PM @ <a href="#"
+                      <span data-match-video="2026-12-05"><strong>Dec 5:</strong> 2:50 PM @ <a href="#"
                           class="field-pin-link" data-venue="Surf Sports Park" data-event="GA Winter Showcase"
                           data-field="Field 2" data-address="14989 Via De La Valle, Del Mar, CA 92014"
-                          data-match="Sat Dec 5 · 2:00 PM vs Seattle Celtic GA 08/09">Field 2 📍</a> <button
+                          data-match="Sat Dec 5 · 2:50 PM vs Seattle Celtic GA 08/09">Field 2 📍</a> <button
                           type="button" class="ma-remind-btn" data-event="GA Winter Showcase"
                           data-team="Rangers FC GA 08/09" data-opponent="Seattle Celtic GA 08/09"
                           data-venue="Surf Sports Park" data-field="Field 2"
-                          data-address="14989 Via De La Valle, Del Mar, CA 92014" data-start="2026-12-05T14:00:00-08:00"
+                          data-address="14989 Via De La Valle, Del Mar, CA 92014" data-start="2026-12-05T14:50:00-08:00"
                           data-lat="32.98048" data-lng="-117.22915" title="Add to calendar with 30m & 15m alerts">🔔
                           Remind</button></span><br>
                       <span data-match-video="2026-12-07"><strong>Dec 7:</strong> 9:20 AM @ <a href="#"
@@ -1381,8 +1381,14 @@
               </tbody>
             </table>
             <div class="ma-toolbar">
-              <button type="button" class="ma-bar-btn ma-bar-secondary" onclick="if(window.openCalendarPicker) openCalendarPicker(null);">📅 Add to Calendar</button>
-              <button type="button" class="ma-bar-btn ma-bar-primary" onclick="if(window.openMatchAlertsModal) openMatchAlertsModal();">🔔 Get Live Alerts</button>
+              <button type="button" class="ma-bar-btn ma-bar-secondary"
+                onclick="if(window.downloadAllShowcaseIcs) downloadAllShowcaseIcs();">📅 Add All 3 Games (.ics)</button>
+              <button type="button" class="ma-bar-btn ma-bar-primary"
+                onclick="if(window.openMatchAlertsModal) openMatchAlertsModal();">🔔 Get Live Alerts</button>
+              <button type="button" class="ma-bar-btn ma-bar-secondary"
+                onclick="if(window.openCalendarPicker) openCalendarPicker(null);">📅 Add to Calendar</button>
+              <button type="button" class="ma-bar-btn ma-bar-primary"
+                onclick="if(window.openMatchAlertsModal) openMatchAlertsModal();">🔔 Get Live Alerts</button>
             </div>
           </div>
         </section>
