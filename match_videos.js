@@ -106,6 +106,12 @@
         font-size: 11.5px;
         color: #72bcec;
       }
+      .mv-match-notes {
+        font-size: 11.5px;
+        color: #e2e8f0;
+        margin-top: 3px;
+        line-height: 1.45;
+      }
       .mv-btn-group {
         display: flex;
         flex-wrap: wrap;
@@ -135,6 +141,10 @@
     `;
     document.head.appendChild(style);
   }
+
+  const MATCH_NOTES_FALLBACK = {
+    "2026-12-05": "Ava DeLaurie #17 - Attacking Mid | Time In: 31:06 - Half | Start 2nd Half 61:44 - Out 78:29 | In 86:40 - End"
+  };
 
   function formatShortDate(isoDate) {
     if (!isoDate) return "";
@@ -170,28 +180,32 @@
       }
     }
 
-    // 2. Render "Latest Full Game Film" strip right under the Highlights player
+    // 2. Render "Latest Full Unedited Game Film" strip right under the Highlights player
     const mount = document.getElementById("latest-match-videos-mount");
     if (!mount) return;
     mount.innerHTML = `
       <div class="mv-strip">
         <div class="mv-strip-header">
-          <h4 class="mv-strip-title"><span class="mv-live-dot"></span> Latest Full Game Film</h4>
+          <h4 class="mv-strip-title"><span class="mv-live-dot"></span> Latest Full Unedited Game Film</h4>
           <span style="font-size:11px;color:#94a3b8;">Auto-updated as matches upload</span>
         </div>
         <div class="mv-list">
-          ${liveMatches.map(m => `
+          ${liveMatches.map(m => {
+            const notes = (m.match_notes && m.match_notes.trim()) || MATCH_NOTES_FALLBACK[m.match_date] || "";
+            return `
             <div class="mv-card">
               <div class="mv-meta">
                 <span class="mv-match-title">${m.event_name} — vs ${m.opponent || "Showcase Opponent"}</span>
                 <span class="mv-match-sub">${formatShortDate(m.match_date)}${m.kickoff_time ? " · " + m.kickoff_time : ""}${m.field_label ? " · " + m.field_label : ""}</span>
+                ${notes ? `<span class="mv-match-notes">${notes}</span>` : ""}
               </div>
               <div class="mv-btn-group">
                 ${m.veo_url ? `<a href="${m.veo_url}" target="_blank" rel="noopener noreferrer" class="mv-btn mv-btn-veo" onclick="if(window.trackButtonEvent) trackButtonEvent('Veo Full Match: ${m.match_date}');">🎥 Watch Full Match (Veo) ↗</a>` : ""}
                 ${m.youtube_url ? `<a href="${m.youtube_url}" target="_blank" rel="noopener noreferrer" class="mv-btn mv-btn-yt" onclick="if(window.trackButtonEvent) trackButtonEvent('YouTube Highlights: ${m.match_date}');">▶ Edited Highlights ↗</a>` : ""}
               </div>
             </div>
-          `).join("")}
+          `;
+          }).join("")}
         </div>
       </div>
     `;
