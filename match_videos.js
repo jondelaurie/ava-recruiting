@@ -143,6 +143,7 @@
   }
 
   const MATCH_NOTES_FALLBACK = {
+    "2026-12-07": "Ava DeLaurie #17 - Holding Mid | Time In: 31:17 - Half | Attacking Mid | In 65:20 - Out 92:55",
     "2026-12-05": "Ava DeLaurie #17 - Attacking Mid | Time In: 31:06 - Half | Start 2nd Half 61:44 - Out 78:29 | In 86:40 - End"
   };
 
