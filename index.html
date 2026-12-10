@@ -1400,12 +1400,6 @@
 
       </main>
     </div>
-
-    <!-- Heartbeat Telemetry status footer bar -->
-    <div class="telemetry-status">
-      <div class="status-dot"></div>
-      <span id="tracker-msg">Connecting secure database gateway...</span>
-    </div>
   </div>
 
   <script>
@@ -1531,90 +1525,7 @@
       subGalleryImg.src = subImages[currentSubIdx];
     }
 
-    // Supabase Configuration
-    const supabaseUrl = "https://osrsuvmwbnlvdiearfce.supabase.co";
-    const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zcnN1dm13Ym5sdmRpZWFyZmNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxODIxOTUsImV4cCI6MjA5MTc1ODE5NX0.Wvn-HYb4d4xEcE1h2hNcyP-GyNlYVj3Nu2DUHguxBrQ";
-    
-    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
-
-    // Get Target ID (tid) from URL Parameters
-    const urlParams = new URLSearchParams(window.location.search);
-    const tid = urlParams.get('tid');
-    
-    let clickId = null;
-    let durationSeconds = 0;
-    const trackerMsg = document.getElementById('tracker-msg');
-
-    async function initializeTracking() {
-      if (!tid) {
-        trackerMsg.innerText = "Developer Review Mode (No Telemetry)";
-        console.log("No Target ID (tid) found. Tracking disabled.");
-        return;
-      }
-
-      try {
-        // 1. Verify Target
-        const { data: targetExists, error: checkError } = await supabaseClient
-          .from('targets')
-          .select('school_name, coach_name')
-          .eq('id', tid)
-          .single();
-
-        if (checkError || !targetExists) {
-          trackerMsg.innerText = "Gateway Connection Failed - Invalid Target";
-          return;
-        }
-
-        // 2. Log initial click
-        const { data, error } = await supabaseClient
-          .from('recruiting_clicks')
-          .insert({
-            target_id: tid,
-            user_agent: navigator.userAgent
-          })
-          .select('id')
-          .single();
-
-        if (error) throw error;
-        clickId = data.id;
-
-        trackerMsg.innerText = `Connected: Recruiting Portal Active for ${targetExists.school_name} - Coach ${targetExists.coach_name.split(' ').pop()}`;
-        console.log(`Tracking successfully initialized: ${clickId}`);
-
-        // 3. Telemetry heartbeat (logs active reading seconds)
-        setInterval(async () => {
-          if (document.hasFocus()) {
-            durationSeconds += 5;
-            await supabaseClient.from('recruiting_clicks')
-              .update({ duration_seconds: durationSeconds })
-              .eq('id', clickId);
-            
-            console.log(`Heartbeat: Duration updated to ${durationSeconds}s`);
-          }
-        }, 5000);
-
-      } catch (err) {
-        console.error("Telemetry error:", err.message);
-        trackerMsg.innerText = "Gateway Connection Dormant";
-      }
-    }
-
-    async function trackButtonEvent(buttonName) {
-      if (!tid) return;
-      try {
-        await supabaseClient.from('button_events').insert({
-          target_id: tid,
-          click_id: clickId,
-          button_name: buttonName,
-          user_agent: navigator.userAgent
-        });
-        console.log(`Tracked button click: ${buttonName}`);
-      } catch (err) {
-        console.error("Button tracking error:", err.message);
-      }
-    }
-
-    initializeTracking();
+    // Attribution & coach interaction telemetry handled by reusable multi-tenant analytics.js
   </script>
 
   <!-- Events Modal -->
@@ -1634,28 +1545,7 @@
   <script src="match_alerts.js" defer></script>
   <!-- Floating Soccer Ball Contact Widget ("Kick it with Ava") -->
   <script src="kick_widget.js" defer></script>
-  <!-- GA4 Coach Interaction Tracking -->
-  <script>
-    document.addEventListener('click', function (e) {
-      if (typeof window.gtag !== 'function') return;
-      var el = e.target.closest('button, a');
-      if (!el) return;
-      var id = el.id || '';
-      var cls = typeof el.className === 'string' ? el.className : '';
-      var href = el.getAttribute('href') || '';
-      var label = (el.textContent || '').trim().slice(0, 60);
-      if (id.indexOf('kick-ava') !== -1 || cls.indexOf('kick-widget') !== -1) {
-        gtag('event', 'kick_with_ava_click', { event_label: label });
-      } else if (cls.indexOf('field-pin') !== -1 || cls.indexOf('fl-btn') !== -1) {
-        gtag('event', 'field_gps_pin_click', { event_label: label });
-      } else if (cls.indexOf('ma-ics') !== -1 || cls.indexOf('ma-gcal') !== -1 || cls.indexOf('ma-cal') !== -1 || cls.indexOf('ma-remind') !== -1) {
-        gtag('event', 'calendar_alert_click', { event_label: label });
-      } else if (cls.indexOf('ma-live') !== -1 || id.indexOf('ma-live') !== -1) {
-        gtag('event', 'live_alerts_click', { event_label: label });
-      } else if (href.indexOf('youtube.com') !== -1 || href.indexOf('youtu.be') !== -1 || href.indexOf('veo.co') !== -1) {
-        gtag('event', 'video_link_click', { event_label: label || href, link_url: href });
-      }
-    }, true);
-  </script>
+  <!-- Reusable Multi-Tenant Attribution, First-Party Supabase RPC & GA4 Analytics -->
+  <script src="analytics.js?v=1" defer></script>
 </body>
 </html>
