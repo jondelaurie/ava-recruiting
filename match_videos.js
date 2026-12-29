@@ -56,7 +56,20 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        margin-bottom: 10px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .mv-strip-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mv-toggle-icon {
+        font-size: 16px;
+        color: #fc6c2f;
+        transition: transform 0.3s ease;
+        font-weight: bold;
+        line-height: 1;
       }
       .mv-strip-title {
         font-family: 'Orbitron', sans-serif;
@@ -186,11 +199,14 @@
     if (!mount) return;
     mount.innerHTML = `
       <div class="mv-strip">
-        <div class="mv-strip-header">
+        <div id="mv-strip-toggle" class="mv-strip-header" role="button" tabindex="0" aria-expanded="false" title="Click to toggle full unedited game film">
           <h4 class="mv-strip-title"><span class="mv-live-dot"></span> Latest Full Unedited Game Film</h4>
-          <span style="font-size:11px;color:#94a3b8;">Auto-updated as matches upload</span>
+          <span class="mv-strip-right">
+            <span style="font-size:11px;color:#94a3b8;">Auto-updated as matches upload</span>
+            <span id="mv-toggle-icon" class="mv-toggle-icon">▼</span>
+          </span>
         </div>
-        <div class="mv-list">
+        <div id="mv-list-content" class="mv-list" style="display: none; margin-top: 12px;">
           ${liveMatches.map(m => {
             const notes = (m.match_notes && m.match_notes.trim()) || MATCH_NOTES_FALLBACK[m.match_date] || "";
             return `
@@ -210,6 +226,25 @@
         </div>
       </div>
     `;
+
+    const toggleEl = document.getElementById("mv-strip-toggle");
+    const listEl = document.getElementById("mv-list-content");
+    const iconEl = document.getElementById("mv-toggle-icon");
+    if (toggleEl && listEl && iconEl) {
+      const toggleFilm = () => {
+        const isClosed = listEl.style.display === "none" || listEl.style.display === "";
+        listEl.style.display = isClosed ? "flex" : "none";
+        iconEl.style.transform = isClosed ? "rotate(180deg)" : "rotate(0deg)";
+        toggleEl.setAttribute("aria-expanded", isClosed ? "true" : "false");
+      };
+      toggleEl.addEventListener("click", toggleFilm);
+      toggleEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleFilm();
+        }
+      });
+    }
   }
 
   async function init() {
