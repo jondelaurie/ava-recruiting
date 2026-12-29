@@ -430,12 +430,12 @@
     }
 
     .video-card {
-      background: #1e2235;
-      border: 1px solid var(--border-color);
+      background: #1b1c31;
+      border: 2px solid #fc6c2f;
       border-radius: 16px;
       overflow: hidden;
-      padding: 20px;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      padding: 20px 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2), 0 0 12px rgba(252, 108, 47, 0.2);
       position: relative;
     }
 
@@ -861,7 +861,7 @@
         box-sizing: border-box !important;
       }
       
-      .schedule-wrapper {
+      .schedule-wrapper, .video-card {
         padding: 16px !important;
         width: 100% !important;
         box-sizing: border-box !important;
@@ -1261,54 +1261,59 @@
         <!-- Highlights Player -->
         <section class="highlights-wrapper animate-section delay-2">
           <div class="video-card">
-            <h3 class="sec-header" style="color: #ffffff; margin-bottom: 12px; font-family: 'Orbitron', sans-serif;">Featured Highlights</h3>
-            
-            <div class="video-player-container">
-              <iframe id="video-frame" width="560" height="315" src="https://www.youtube.com/embed/QGR1oMRO4AA?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div onclick="toggleHighlights()" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none;" title="Click to toggle featured highlights">
+              <h3 class="sec-header" style="color: #ffffff; margin-bottom: 0; font-family: 'Orbitron', sans-serif;">Featured Highlights</h3>
+              <span id="highlights-toggle-icon" style="font-size: 18px; color: #fc6c2f; transition: transform 0.3s ease; font-weight: bold; transform: rotate(180deg);">▼</span>
             </div>
-            
-            <!-- Video Carousel -->
-            <style>#video-carousel::-webkit-scrollbar { display: none; }</style>
-            <div style="position: relative; margin-top: 15px; width: 100%; max-width: 100%; display: flex; align-items: center; overflow: hidden; border-radius: 6px;">
-              <button onclick="document.getElementById('video-carousel').scrollBy({left: -200, behavior: 'smooth'})" style="position: absolute; left: 0; z-index: 10; background: rgba(0,0,0,0.8); color: white; border: none; padding: 10px; cursor: pointer; height: 100%; font-size: 18px; border-radius: 6px 0 0 6px;">&#10094;</button>
-              
-              <div id="video-carousel" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; -ms-overflow-style: none; width: 100%; scroll-behavior: smooth;">
-                <!-- Thumbnail 1 (Latest Featured Highlight) -->
-                <img src="https://img.youtube.com/vi/QGR1oMRO4AA/mqdefault.jpg" alt="Highlight Latest" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: QGR1oMRO4AA'); document.getElementById('video-frame').src='https://www.youtube.com/embed/QGR1oMRO4AA?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 2 -->
-                <img src="https://img.youtube.com/vi/Uc5wY-rBegU/mqdefault.jpg" alt="Highlight 1" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: Uc5wY-rBegU'); document.getElementById('video-frame').src='https://www.youtube.com/embed/Uc5wY-rBegU?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 2 (New Requested Video) -->
-                <img src="https://img.youtube.com/vi/BQoo0eucP2A/mqdefault.jpg" alt="Highlight 2" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: BQoo0eucP2A'); document.getElementById('video-frame').src='https://www.youtube.com/embed/BQoo0eucP2A?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-    
-                <!-- Thumbnail 3 -->
-                <img src="https://img.youtube.com/vi/94s7csGICXY/mqdefault.jpg" alt="Highlight 3" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: 94s7csGICXY'); document.getElementById('video-frame').src='https://www.youtube.com/embed/94s7csGICXY?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 4 -->
-                <img src="https://img.youtube.com/vi/PmXz2ZARmfw/mqdefault.jpg" alt="Highlight 4" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: PmXz2ZARmfw'); document.getElementById('video-frame').src='https://www.youtube.com/embed/PmXz2ZARmfw?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 5 -->
-                <img src="https://img.youtube.com/vi/C3gEtah-HUY/mqdefault.jpg" alt="Highlight 5" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: C3gEtah-HUY'); document.getElementById('video-frame').src='https://www.youtube.com/embed/C3gEtah-HUY?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 6 -->
-                <img src="https://img.youtube.com/vi/z9E32X1HnU0/mqdefault.jpg" alt="Highlight 6" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: z9E32X1HnU0'); document.getElementById('video-frame').src='https://www.youtube.com/embed/z9E32X1HnU0?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 7 -->
-                <img src="https://img.youtube.com/vi/sR5csY_uAUw/mqdefault.jpg" alt="Highlight 7" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: sR5csY_uAUw'); document.getElementById('video-frame').src='https://www.youtube.com/embed/sR5csY_uAUw?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 8 -->
-                <img src="https://img.youtube.com/vi/c6apEOKk_ao/mqdefault.jpg" alt="Highlight 8" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: c6apEOKk_ao'); document.getElementById('video-frame').src='https://www.youtube.com/embed/c6apEOKk_ao?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
-                
-                <!-- Thumbnail 9 -->
-                <img src="https://img.youtube.com/vi/lSW8s2AKsU8/mqdefault.jpg" alt="Highlight 9" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: lSW8s2AKsU8'); document.getElementById('video-frame').src='https://www.youtube.com/embed/lSW8s2AKsU8?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+
+            <div id="highlights-content" style="display: block; margin-top: 16px;">
+              <div class="video-player-container">
+                <iframe id="video-frame" width="560" height="315" src="https://www.youtube.com/embed/QGR1oMRO4AA?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
               </div>
               
-              <button onclick="document.getElementById('video-carousel').scrollBy({left: 200, behavior: 'smooth'})" style="position: absolute; right: 0; z-index: 10; background: rgba(0,0,0,0.8); color: white; border: none; padding: 10px; cursor: pointer; height: 100%; font-size: 18px; border-radius: 0 6px 6px 0;">&#10095;</button>
+              <!-- Video Carousel -->
+              <style>#video-carousel::-webkit-scrollbar { display: none; }</style>
+              <div style="position: relative; margin-top: 15px; width: 100%; max-width: 100%; display: flex; align-items: center; overflow: hidden; border-radius: 6px;">
+                <button onclick="document.getElementById('video-carousel').scrollBy({left: -200, behavior: 'smooth'})" style="position: absolute; left: 0; z-index: 10; background: rgba(0,0,0,0.8); color: white; border: none; padding: 10px; cursor: pointer; height: 100%; font-size: 18px; border-radius: 6px 0 0 6px;">&#10094;</button>
+                
+                <div id="video-carousel" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; -ms-overflow-style: none; width: 100%; scroll-behavior: smooth;">
+                  <!-- Thumbnail 1 (Latest Featured Highlight) -->
+                  <img src="https://img.youtube.com/vi/QGR1oMRO4AA/mqdefault.jpg" alt="Highlight Latest" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: QGR1oMRO4AA'); document.getElementById('video-frame').src='https://www.youtube.com/embed/QGR1oMRO4AA?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 2 -->
+                  <img src="https://img.youtube.com/vi/Uc5wY-rBegU/mqdefault.jpg" alt="Highlight 1" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: Uc5wY-rBegU'); document.getElementById('video-frame').src='https://www.youtube.com/embed/Uc5wY-rBegU?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 2 (New Requested Video) -->
+                  <img src="https://img.youtube.com/vi/BQoo0eucP2A/mqdefault.jpg" alt="Highlight 2" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: BQoo0eucP2A'); document.getElementById('video-frame').src='https://www.youtube.com/embed/BQoo0eucP2A?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+      
+                  <!-- Thumbnail 3 -->
+                  <img src="https://img.youtube.com/vi/94s7csGICXY/mqdefault.jpg" alt="Highlight 3" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: 94s7csGICXY'); document.getElementById('video-frame').src='https://www.youtube.com/embed/94s7csGICXY?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 4 -->
+                  <img src="https://img.youtube.com/vi/PmXz2ZARmfw/mqdefault.jpg" alt="Highlight 4" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: PmXz2ZARmfw'); document.getElementById('video-frame').src='https://www.youtube.com/embed/PmXz2ZARmfw?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 5 -->
+                  <img src="https://img.youtube.com/vi/C3gEtah-HUY/mqdefault.jpg" alt="Highlight 5" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: C3gEtah-HUY'); document.getElementById('video-frame').src='https://www.youtube.com/embed/C3gEtah-HUY?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 6 -->
+                  <img src="https://img.youtube.com/vi/z9E32X1HnU0/mqdefault.jpg" alt="Highlight 6" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: z9E32X1HnU0'); document.getElementById('video-frame').src='https://www.youtube.com/embed/z9E32X1HnU0?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 7 -->
+                  <img src="https://img.youtube.com/vi/sR5csY_uAUw/mqdefault.jpg" alt="Highlight 7" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: sR5csY_uAUw'); document.getElementById('video-frame').src='https://www.youtube.com/embed/sR5csY_uAUw?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 8 -->
+                  <img src="https://img.youtube.com/vi/c6apEOKk_ao/mqdefault.jpg" alt="Highlight 8" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: c6apEOKk_ao'); document.getElementById('video-frame').src='https://www.youtube.com/embed/c6apEOKk_ao?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                  
+                  <!-- Thumbnail 9 -->
+                  <img src="https://img.youtube.com/vi/lSW8s2AKsU8/mqdefault.jpg" alt="Highlight 9" style="width: 160px; height: 90px; flex-shrink: 0; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #1e3a8a; transition: border-color 0.2s;" onclick="trackButtonEvent('Played Video: lSW8s2AKsU8'); document.getElementById('video-frame').src='https://www.youtube.com/embed/lSW8s2AKsU8?feature=oembed'" onmouseover="this.style.borderColor='#4aa7e5'" onmouseout="this.style.borderColor='#1e3a8a'">
+                </div>
+                
+                <button onclick="document.getElementById('video-carousel').scrollBy({left: 200, behavior: 'smooth'})" style="position: absolute; right: 0; z-index: 10; background: rgba(0,0,0,0.8); color: white; border: none; padding: 10px; cursor: pointer; height: 100%; font-size: 18px; border-radius: 0 6px 6px 0;">&#10095;</button>
+              </div>
             </div>
-            <!-- Auto-populated Full Match / Veo Film Strip (hidden until links exist in recruiting.player_match_videos) -->
-            <div id="latest-match-videos-mount"></div>
           </div>
+          <!-- Auto-populated Full Match / Veo Film Strip (hidden until links exist in recruiting.player_match_videos) -->
+          <div id="latest-match-videos-mount"></div>
         </section>
 
         <!-- Instagram Feed -->
@@ -1452,6 +1457,19 @@
     function toggleSchedule() {
       const content = document.getElementById('schedule-content');
       const icon = document.getElementById('schedule-toggle-icon');
+      if (content.style.display === 'none' || content.style.display === '') {
+        content.style.display = 'block';
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        content.style.display = 'none';
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // Toggle Featured Highlights Dropdown Logic
+    function toggleHighlights() {
+      const content = document.getElementById('highlights-content');
+      const icon = document.getElementById('highlights-toggle-icon');
       if (content.style.display === 'none' || content.style.display === '') {
         content.style.display = 'block';
         icon.style.transform = 'rotate(180deg)';
